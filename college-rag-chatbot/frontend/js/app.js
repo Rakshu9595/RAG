@@ -4,7 +4,6 @@ const question = document.querySelector('#question');
 let conversationId = null;
 let authToken = localStorage.getItem('campusCompassToken');
 
-// Fix: Show "Signed in" on page load if user already has a token
 if (authToken) {
     document.querySelector('#login-button').textContent = 'Signed in';
 }
@@ -18,7 +17,7 @@ document.querySelector('#cancel-login').addEventListener('click', () => {
     document.querySelector('#login-panel').hidden = true;
 });
 
-// --- UPDATED LOGIN LOGIC (Handles Render Cold Starts) ---
+// --- THIS PREVENTS THE CORS CRASH ON RENDER COLD STARTS ---
 document.querySelector('#login-form').addEventListener('submit', async event => {
     event.preventDefault();
     
@@ -52,10 +51,9 @@ document.querySelector('#login-form').addEventListener('submit', async event => 
             
             if (!response.ok) {
                 errorElement.textContent = result.error?.message || 'Sign in failed';
-                break; // Stop retrying if the password was wrong
+                break; 
             }
             
-            // Success! Save token and update UI
             authToken = result.data.token;
             localStorage.setItem('campusCompassToken', authToken);
             document.querySelector('#login-panel').hidden = true;
@@ -68,8 +66,7 @@ document.querySelector('#login-form').addEventListener('submit', async event => 
             if (attempt >= maxRetries) {
                 errorElement.textContent = 'Server is taking too long to wake up. Please try again.';
             } else {
-                // Wait 3.5 seconds before retrying so the server can finish booting
-                await new Promise(resolve => setTimeout(resolve, 3500));
+                await new Promise(resolve => setTimeout(resolve, 3500)); // Wait for server to boot
             }
         }
     }
@@ -111,8 +108,6 @@ document.querySelector('#chat-form').addEventListener('submit', async event => {
             body: JSON.stringify({ question: text })
         });
         
-        // If the server is asleep here, it might throw an error. 
-        // For a production app, you might want to add the same retry loop here!
         const result = await response.json();
         
         if (!response.ok) throw new Error(result.error?.message || 'Request failed');
