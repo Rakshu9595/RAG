@@ -32,13 +32,19 @@ const Feedback = mongoose.model('Feedback', feedbackSchema);
 
 // --- MIDDLEWARE ---
 app.use(helmet()); 
+
+// FIX: Explicitly allow your Vercel frontend URL to bypass the CORS block
 const corsOptions = { 
-    origin: process.env.CORS_ORIGIN?.split(',') || true,
+    origin: [
+        'https://ragm-two.vercel.app', // Your production frontend
+        'http://localhost:5500',       // Local development
+        'http://127.0.0.1:5500'        // Local development
+    ],
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
 };
 
-// This single line safely handles both regular requests AND preflight OPTIONS requests globally!
+// This single line safely handles BOTH regular requests AND preflight OPTIONS requests for Express 5
 app.use(cors(corsOptions)); 
 
 app.use(express.json({ limit: '1mb' })); 
