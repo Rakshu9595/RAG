@@ -7,6 +7,7 @@ let authToken = localStorage.getItem('campusCompassToken');
 // --- UI INITIALIZATION ---
 if (authToken) {
     document.querySelector('#login-button').textContent = 'Signed in';
+    document.querySelector('#header-register-button').hidden = true; // Hide register button if logged in
 }
 
 // --- PANEL TOGGLES ---
@@ -15,6 +16,13 @@ document.querySelector('#login-button').addEventListener('click', () => {
     document.querySelector('#register-panel').hidden = true;
     document.querySelector('#login-panel').hidden = false;
     document.querySelector('#email').focus();
+});
+
+// Open Register Panel from the new Header button
+document.querySelector('#header-register-button').addEventListener('click', () => {
+    document.querySelector('#login-panel').hidden = true;
+    document.querySelector('#register-panel').hidden = false;
+    document.querySelector('#reg-name').focus();
 });
 
 // Close Login Panel
@@ -27,7 +35,7 @@ document.querySelector('#cancel-register').addEventListener('click', () => {
     document.querySelector('#register-panel').hidden = true;
 });
 
-// Switch from Login to Register
+// Switch from Login to Register (link inside the panel)
 document.querySelector('#show-register').addEventListener('click', (e) => {
     e.preventDefault();
     document.querySelector('#login-panel').hidden = true;
@@ -35,7 +43,7 @@ document.querySelector('#show-register').addEventListener('click', (e) => {
     document.querySelector('#reg-name').focus();
 });
 
-// Switch from Register to Login
+// Switch from Register to Login (link inside the panel)
 document.querySelector('#show-login').addEventListener('click', (e) => {
     e.preventDefault();
     document.querySelector('#register-panel').hidden = true;
@@ -79,8 +87,11 @@ document.querySelector('#login-form').addEventListener('submit', async event => 
             
             authToken = result.data.token;
             localStorage.setItem('campusCompassToken', authToken);
+            
+            // Success! Update the UI
             document.querySelector('#login-panel').hidden = true;
             document.querySelector('#login-button').textContent = 'Signed in';
+            document.querySelector('#header-register-button').hidden = true; // Hide register button
             errorElement.textContent = '';
             break; 
             
@@ -139,8 +150,11 @@ document.querySelector('#register-form').addEventListener('submit', async event 
             
             authToken = result.data.token;
             localStorage.setItem('campusCompassToken', authToken);
+            
+            // Success! Update the UI
             document.querySelector('#register-panel').hidden = true;
             document.querySelector('#login-button').textContent = 'Signed in';
+            document.querySelector('#header-register-button').hidden = true; // Hide register button
             errorElement.textContent = '';
             break; 
             
