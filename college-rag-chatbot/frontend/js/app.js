@@ -1,4 +1,4 @@
-const API = 'http://127.0.0.1:5000/api';
+const API = 'https://rag-1-5nxv.onrender.com/api';
 const messages = document.querySelector('#messages');
 const question = document.querySelector('#question');
 let conversationId = null;
