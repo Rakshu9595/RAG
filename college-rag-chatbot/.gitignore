@@ -1,0 +1,5 @@
+**/.env
+**/node_modules/
+**/__pycache__/
+college-rag-chatbot/ai-service/vector_store/
+college-rag-chatbot/backend/uploads/
