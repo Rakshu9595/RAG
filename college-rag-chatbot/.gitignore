@@ -1,4 +1,6 @@
-**/.env.example
+**/.env
+**/.env.*
+!**/.env.example
 **/node_modules/
 **/__pycache__/
 college-rag-chatbot/ai-service/vector_store/
