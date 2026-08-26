@@ -37,10 +37,9 @@ const corsOptions = {
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
 };
-app.use(cors(corsOptions));
 
-// FIX: Express 5 requires '/*' instead of '*' for wildcards
-app.options('/*', cors(corsOptions)); 
+// This single line safely handles both regular requests AND preflight OPTIONS requests globally!
+app.use(cors(corsOptions)); 
 
 app.use(express.json({ limit: '1mb' })); 
 app.use(rateLimit({ windowMs: 60_000, limit: 100 }));
