@@ -12,7 +12,11 @@ import fs from 'node:fs/promises';
 const app = express();
 const port = Number(process.env.PORT || 5000);
 const aiUrl = process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000';
-const upload = multer({ dest: process.env.UPLOAD_DIR || './uploads', limits: { fileSize: 15 * 1024 * 1024 }, fileFilter: (_, file, callback) => callback(null, ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'].includes(file.mimetype)) });
+const upload = multer({ 
+    dest: process.env.UPLOAD_DIR || './uploads', 
+    limits: { fileSize: 15 * 1024 * 1024 }, 
+    fileFilter: (_, file, callback) => callback(null, ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'].includes(file.mimetype)) 
+});
 
 const userSchema = new mongoose.Schema({ name: { type: String, required: true }, email: { type: String, unique: true, lowercase: true }, password: String, role: { type: String, enum: ['STUDENT', 'ADMIN'], default: 'STUDENT' }, department: String }, { timestamps: true });
 const documentSchema = new mongoose.Schema({ title: String, fileName: String, fileUrl: String, mimeType: String, fileSize: Number, category: { type: String, default: 'General' }, department: String, version: String, status: { type: String, enum: ['UPLOADED', 'PROCESSING', 'READY', 'FAILED', 'DELETED'], default: 'UPLOADED' }, uploadedBy: mongoose.Schema.Types.ObjectId, processingError: String }, { timestamps: true });
@@ -26,7 +30,7 @@ const Conversation = mongoose.model('Conversation', conversationSchema);
 const Message = mongoose.model('Message', messageSchema);
 const Feedback = mongoose.model('Feedback', feedbackSchema);
 
-// --- START OF UPDATED MIDDLEWARE ---
+// --- MIDDLEWARE ---
 app.use(helmet()); 
 const corsOptions = { 
     origin: process.env.CORS_ORIGIN?.split(',') || true,
@@ -34,11 +38,14 @@ const corsOptions = {
     allowedHeaders: ['Content-Type', 'Authorization']
 };
 app.use(cors(corsOptions));
-app.options('*', cors(corsOptions)); // Explicitly handle OPTIONS preflight
+
+// FIX: Express 5 requires '/*' instead of '*' for wildcards
+app.options('/*', cors(corsOptions)); 
+
 app.use(express.json({ limit: '1mb' })); 
 app.use(rateLimit({ windowMs: 60_000, limit: 100 }));
-// --- END OF UPDATED MIDDLEWARE ---
 
+// --- UTILS & AUTH MIDDLEWARE ---
 const ok = (res, data, message = 'Success') => res.json({ success: true, data, message });
 
 const auth = (req, res, next) => { 
@@ -53,6 +60,7 @@ const auth = (req, res, next) => {
 const admin = (req, res, next) => req.user.role === 'ADMIN' ? next() : res.status(403).json({ success: false, error: { code: 'FORBIDDEN', message: 'Admin access is required' } });
 const makeToken = user => jwt.sign({ id: user._id.toString(), role: user.role }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || '7d' });
 
+// --- ROUTES ---
 app.get('/health', (_, res) => res.json({ status: 'ok', database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected' }));
 
 app.post('/api/auth/register', async (req, res, next) => { try { const { name, email, password, department } = req.body; if (!name || !email || !password || password.length < 8) return res.status(400).json({ success: false, error: { code: 'INVALID_INPUT', message: 'Name, email, and an 8-character password are required' } }); const user = await User.create({ name, email, department, password: await bcrypt.hash(password, 12) }); ok(res, { token: makeToken(user), user: { name, email, role: user.role } }); } catch (error) { next(error); } });
@@ -76,6 +84,10 @@ app.post('/api/documents', auth, admin, upload.single('file'), async (req, res, 
 app.get('/api/documents', auth, admin, async (_, res, next) => { try { ok(res, await CollegeDocument.find().sort({ createdAt: -1 })); } catch (error) { next(error); } });
 app.delete('/api/documents/:id', auth, admin, async (req, res, next) => { try { const document = await CollegeDocument.findByIdAndUpdate(req.params.id, { status: 'DELETED' }, { new: true }); fetch(`${aiUrl}/documents/${req.params.id}`, { method: 'DELETE' }).catch(() => {}); if (document?.fileUrl) await fs.unlink(document.fileUrl).catch(() => {}); ok(res, document, 'Document deleted'); } catch (error) { next(error); } });
 
+// Global error handler
 app.use((error, _, res, __) => res.status(500).json({ success: false, error: { code: 'SERVER_ERROR', message: process.env.NODE_ENV === 'production' ? 'Unexpected server error' : error.message } }));
 
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/college_rag').then(() => app.listen(port, () => console.log(`College backend listening on ${port}`))).catch(error => { console.error('MongoDB connection failed', error.message); process.exit(1); });
+// Connect DB & Start Server
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/college_rag')
+    .then(() => app.listen(port, () => console.log(`College backend listening on ${port}`)))
+    .catch(error => { console.error('MongoDB connection failed', error.message); process.exit(1); });
