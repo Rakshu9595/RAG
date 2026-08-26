@@ -4,30 +4,57 @@ const question = document.querySelector('#question');
 let conversationId = null;
 let authToken = localStorage.getItem('campusCompassToken');
 
+// --- UI INITIALIZATION ---
 if (authToken) {
     document.querySelector('#login-button').textContent = 'Signed in';
 }
 
-document.querySelector('#login-button').addEventListener('click', async () => {
+// --- PANEL TOGGLES ---
+// Open Login Panel
+document.querySelector('#login-button').addEventListener('click', () => {
+    document.querySelector('#register-panel').hidden = true;
     document.querySelector('#login-panel').hidden = false;
     document.querySelector('#email').focus();
 });
 
+// Close Login Panel
 document.querySelector('#cancel-login').addEventListener('click', () => {
     document.querySelector('#login-panel').hidden = true;
 });
 
-// --- THIS PREVENTS THE CORS CRASH ON RENDER COLD STARTS ---
+// Close Register Panel
+document.querySelector('#cancel-register').addEventListener('click', () => {
+    document.querySelector('#register-panel').hidden = true;
+});
+
+// Switch from Login to Register
+document.querySelector('#show-register').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector('#login-panel').hidden = true;
+    document.querySelector('#register-panel').hidden = false;
+    document.querySelector('#reg-name').focus();
+});
+
+// Switch from Register to Login
+document.querySelector('#show-login').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector('#register-panel').hidden = true;
+    document.querySelector('#login-panel').hidden = false;
+    document.querySelector('#email').focus();
+});
+
+
+// --- LOGIN LOGIC ---
 document.querySelector('#login-form').addEventListener('submit', async event => {
     event.preventDefault();
     
     const email = document.querySelector('#email').value;
     const password = document.querySelector('#password').value;
-    const loginButton = document.querySelector('#login-button');
+    const loginSubmitBtn = document.querySelector('#login-form button[type="submit"]');
     const errorElement = document.querySelector('#login-error');
     
-    const originalText = loginButton.textContent;
-    loginButton.disabled = true;
+    const originalText = loginSubmitBtn.textContent;
+    loginSubmitBtn.disabled = true;
     errorElement.textContent = '';
     
     const maxRetries = 3;
@@ -35,11 +62,7 @@ document.querySelector('#login-form').addEventListener('submit', async event => 
     
     while (attempt < maxRetries) {
         try {
-            if (attempt > 0) {
-                loginButton.textContent = `Waking up server... (${attempt + 1}/${maxRetries})`;
-            } else {
-                loginButton.textContent = 'Signing in...';
-            }
+            loginSubmitBtn.textContent = attempt > 0 ? `Waking up server... (${attempt + 1}/${maxRetries})` : 'Signing in...';
 
             const response = await fetch(`${API}/auth/login`, {
                 method: 'POST',
@@ -57,7 +80,7 @@ document.querySelector('#login-form').addEventListener('submit', async event => 
             authToken = result.data.token;
             localStorage.setItem('campusCompassToken', authToken);
             document.querySelector('#login-panel').hidden = true;
-            loginButton.textContent = 'Signed in';
+            document.querySelector('#login-button').textContent = 'Signed in';
             errorElement.textContent = '';
             break; 
             
@@ -66,18 +89,79 @@ document.querySelector('#login-form').addEventListener('submit', async event => 
             if (attempt >= maxRetries) {
                 errorElement.textContent = 'Server is taking too long to wake up. Please try again.';
             } else {
-                await new Promise(resolve => setTimeout(resolve, 3500)); // Wait for server to boot
+                await new Promise(resolve => setTimeout(resolve, 3500));
             }
         }
     }
     
     if (attempt >= maxRetries || errorElement.textContent) {
-         loginButton.textContent = originalText;
-         loginButton.disabled = false;
+         loginSubmitBtn.textContent = originalText;
+         loginSubmitBtn.disabled = false;
     }
 });
-// --------------------------------------------------------
 
+
+// --- REGISTRATION LOGIC ---
+document.querySelector('#register-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    
+    const name = document.querySelector('#reg-name').value;
+    const email = document.querySelector('#reg-email').value;
+    const password = document.querySelector('#reg-password').value;
+    const department = document.querySelector('#reg-department').value || 'General';
+    
+    const regSubmitBtn = document.querySelector('#register-submit-btn');
+    const errorElement = document.querySelector('#register-error');
+    
+    const originalText = regSubmitBtn.textContent;
+    regSubmitBtn.disabled = true;
+    errorElement.textContent = '';
+    
+    const maxRetries = 3;
+    let attempt = 0;
+    
+    while (attempt < maxRetries) {
+        try {
+            regSubmitBtn.textContent = attempt > 0 ? `Waking up server... (${attempt + 1}/${maxRetries})` : 'Creating account...';
+
+            const response = await fetch(`${API}/auth/register`, {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ name, email, password, department })
+            });
+            
+            const result = await response.json();
+            
+            if (!response.ok) {
+                errorElement.textContent = result.error?.message || 'Registration failed';
+                break; 
+            }
+            
+            authToken = result.data.token;
+            localStorage.setItem('campusCompassToken', authToken);
+            document.querySelector('#register-panel').hidden = true;
+            document.querySelector('#login-button').textContent = 'Signed in';
+            errorElement.textContent = '';
+            break; 
+            
+        } catch (error) {
+            attempt++;
+            if (attempt >= maxRetries) {
+                errorElement.textContent = 'Server is taking too long to wake up. Please try again.';
+            } else {
+                await new Promise(resolve => setTimeout(resolve, 3500)); 
+            }
+        }
+    }
+    
+    if (attempt >= maxRetries || errorElement.textContent) {
+         regSubmitBtn.textContent = originalText;
+         regSubmitBtn.disabled = false;
+    }
+});
+
+
+// --- CHAT & SUGGESTIONS LOGIC ---
 document.querySelectorAll('.suggestions button').forEach(button => button.addEventListener('click', () => {
     question.value = button.textContent;
     question.focus();
