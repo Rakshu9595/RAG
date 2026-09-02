@@ -2,7 +2,7 @@
 
 A separate, production-oriented college information assistant built around a real RAG pipeline. The existing hospital application is intentionally left unchanged.
 
-## Architecture
+# Architecture
 
 ```text
 Browser (Bootstrap + vanilla JS)
