@@ -1,0 +1,6 @@
+# Technical SEO robots.txt for Rakshitha L U Portfolio
+User-agent: *
+Allow: /
+
+# Sitemap Location
+Sitemap: https://rakshitha-lu.github.io/sitemap.xml

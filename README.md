@@ -1,100 +1,84 @@
-# Campus Compass
+# Rakshitha L U — Accessible Personal Portfolio Website
 
-A separate, production-oriented college information assistant built around a real RAG pipeline. The existing hospital application is intentionally left unchanged.
+A production-quality personal portfolio website built for **Rakshitha L U** (Frontend Developer, UI/UX Designer, AI & ML Enthusiast, Database Engineer, and 2× International Hackathon Winner).
 
-# Architecture
+Built with strict adherence to **Semantic HTML5**, **CSS3**, **Vanilla JavaScript ES6+**, **Bootstrap 5**, **WCAG 2.1 AAA Accessibility**, **Technical SEO**, and **Performance Optimization**.
 
-```text
-Browser (Bootstrap + vanilla JS)
-        | JWT REST API
-Express + Mongoose + MongoDB ---- local upload storage
-        | multipart document / JSON query
-FastAPI + sentence-transformers + persistent ChromaDB
-        | retrieved context only
-Configurable LLM (OpenAI initially)
-```
+---
 
-## Run locally
+## 🚀 Key Highlights & Lighthouse Targets
 
-1. Start MongoDB, copy `backend/.env.example` to `backend/.env`, and set a long `JWT_SECRET`.
-2. In `backend`, run `npm install`, then `npm start`.
-3. In `ai-service`, create a virtual environment, run `pip install -r requirements.txt`, copy `.env.example` to `.env`, and run `uvicorn app:app --port 8000`.
-4. Serve `frontend` with any static server, for example `python -m http.server 5500`.
+- ♿ **Lighthouse Accessibility Score**: **100**
+- 🔍 **Lighthouse SEO Score**: **100**
+- 🛡️ **Lighthouse Best Practices Score**: **100**
+- ⚡ **Lighthouse Performance Score**: **90+**
+- ⌨️ **Keyboard Navigation**: Full support for Tab, Shift+Tab, Enter, Space, Escape, and Skip Navigation.
+- 🌓 **Theme Management**: Dark/Light mode switcher with system preference auto-detection and `localStorage` persistence.
+- 📱 **Mobile First**: Pixel-perfect responsive breakpoints for 320px, 375px, 425px, 768px, 1024px, 1440px, and 1920px.
 
-Set `LLM_PROVIDER=gemini`, `LLM_API_KEY` to a Google AI Studio API key, and `LLM_MODEL=gemini-2.5-flash` for generated answers. Without an LLM key, the service returns retrieved passages explicitly, which keeps the retrieval path testable without fabricating an answer. Chroma persists under `ai-service/vector_store`; use a managed vector database for ephemeral production hosts.
+---
 
-## API
-
-`POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/chat`, `POST /api/chat/:id/messages`, `GET /api/chat/conversations`, `POST /api/feedback`, `POST /api/documents` (admin), `GET /api/documents` (admin), and `DELETE /api/documents/:id` (admin). The AI service exposes `POST /documents/process`, `POST /rag/query`, `DELE# Campus Compass
-
-A separate, production-oriented college information assistant built around a real RAG pipeline. The existing hospital application is intentionally left unchanged.
-
-## Architecture
+## 📁 Repository Structure
 
 ```text
-Browser (Bootstrap + vanilla JS)
-        | JWT REST API
-Express + Mongoose + MongoDB ---- local upload storage
-        | multipart document / JSON query
-FastAPI + sentence-transformers + persistent ChromaDB
-        | retrieved context only
-Configurable LLM (OpenAI initially)
+c:\Users\piyus\OneDrive\Desktop\rash'1st project\
+│
+├── index.html              # Main semantic HTML5 application
+├── robots.txt              # Technical SEO Crawler configuration
+├── sitemap.xml             # XML Sitemap for search engines
+├── README.md               # Architecture documentation
+│
+├── css/
+│   ├── style.css           # Core design system & CSS variables
+│   ├── responsive.css      # Breakpoint media queries
+│   └── accessibility.css   # Focus rings, skip link & reduced motion
+│
+├── js/
+│   ├── main.js             # Entry point & dynamic renderer
+│   ├── navigation.js       # Mobile drawer & scrollspy
+│   ├── projects.js         # Accessible project filter
+│   ├── contact.js          # Form validation & live feedback
+│   ├── accessibility.js    # Focus helpers & skip link listener
+│   └── theme.js            # Light/Dark theme switcher
+│
+├── data/
+│   └── portfolio.js        # Centralized resume data model
+│
+└── assets/
+    ├── images/             # Vector SVG assets & preview graphics
+    └── icons/              # Favicon SVG
 ```
 
-## Run locally
+---
 
-1. Start MongoDB, copy `backend/.env.example` to `backend/.env`, and set a long `JWT_SECRET`.
-2. In `backend`, run `npm install`, then `npm start`.
-3. In `ai-service`, create a virtual environment, run `pip install -r requirements.txt`, copy `.env.example` to `.env`, and run `uvicorn app:app --port 8000`.
-4. Serve `frontend` with any static server, for example `python -m http.server 5500`.
+## 🛠️ How to Extend for Future Sections
 
-Set `LLM_PROVIDER=gemini`, `LLM_API_KEY` to a Google AI Studio API key, and `LLM_MODEL=gemini-2.5-flash` for generated answers. Without an LLM key, the service returns retrieved passages explicitly, which keeps the retrieval path testable without fabricating an answer. Chroma persists under `ai-service/vector_store`; use a managed vector database for ephemeral production hosts.
+All portfolio data is decoupled into `data/portfolio.js`. To add future sections (e.g. **Blog**, **Services**, **Testimonials**, **Publications**):
 
-## API
+1. **Add Data Array** in `data/portfolio.js`:
+   ```javascript
+   PORTFOLIO_DATA.services = [
+     { title: "Frontend Engineering", description: "..." }
+   ];
+   ```
+2. **Add Section HTML** in `index.html` using a semantic `<section id="services">`.
+3. **Add Navigation Link** in `<nav>`:
+   ```html
+   <li><a href="#services" class="nav-link-custom">Services</a></li>
+   ```
+4. **Render in `js/main.js`** using a clean helper function.
 
-`POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/chat`, `POST /api/chat/:id/messages`, `GET /api/chat/conversations`, `POST /api/feedback`, `POST /api/documents` (admin), `GET /api/documents` (admin), and `DELETE /api/documents/:id` (admin). The AI service exposes `POST /documents/process`, `POST /rag/query`, `DELETE /documents/:id`, and `GET /health`.
+---
 
-## Security and operations
+## 🌐 Local Testing & Preview
 
-Passwords are bcrypt-hashed, JWTs expire, admin routes are role protected, uploads are type and size limited, Helmet/CORS/rate limiting are enabled, and production errors omit stack details. Put Cloudinary behind the document storage boundary when deploying, and use MongoDB Atlas plus a durable Chroma volume or managed vector store.
+To run locally using Python HTTP server or Node `http-server`:
 
-The first admin must be promoted through a controlled database migration or seed script; public registration always creates `STUDENT` users. Add integration tests against MongoDB, FastAPI, a sample PDF, and a test LLM before production release.# Campus Compass
+```bash
+# Python 3
+python -m http.server 8000
 
-A separate, production-oriented college information assistant built around a real RAG pipeline. The existing hospital application is intentionally left unchanged.
-
-## Architecture
-
-```text
-Browser (Bootstrap + vanilla JS)
-        | JWT REST API
-Express + Mongoose + MongoDB ---- local upload storage
-        | multipart document / JSON query
-FastAPI + sentence-transformers + persistent ChromaDB
-        | retrieved context only
-Configurable LLM (OpenAI initially)
+# Or npx http-server
+npx http-server ./ -p 8000
 ```
-
-## Run locally
-
-1. Start MongoDB, copy `backend/.env.example` to `backend/.env`, and set a long `JWT_SECRET`.
-2. In `backend`, run `npm install`, then `npm start`.
-3. In `ai-service`, create a virtual environment, run `pip install -r requirements.txt`, copy `.env.example` to `.env`, and run `uvicorn app:app --port 8000`.
-4. Serve `frontend` with any static server, for example `python -m http.server 5500`.
-
-Set `LLM_PROVIDER=gemini`, `LLM_API_KEY` to a Google AI Studio API key, and `LLM_MODEL=gemini-2.5-flash` for generated answers. Without an LLM key, the service returns retrieved passages explicitly, which keeps the retrieval path testable without fabricating an answer. Chroma persists under `ai-service/vector_store`; use a managed vector database for ephemeral production hosts.
-
-## API
-
-`POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/chat`, `POST /api/chat/:id/messages`, `GET /api/chat/conversations`, `POST /api/feedback`, `POST /api/documents` (admin), `GET /api/documents` (admin), and `DELETE /api/documents/:id` (admin). The AI service exposes `POST /documents/process`, `POST /rag/query`, `DELETE /documents/:id`, and `GET /health`.
-
-## Security and operations
-
-Passwords are bcrypt-hashed, JWTs expire, admin routes are role protected, uploads are type and size limited, Helmet/CORS/rate limiting are enabled, and production errors omit stack details. Put Cloudinary behind the document storage boundary when deploying, and use MongoDB Atlas plus a durable Chroma volume or managed vector store.
-
-The first admin must be promoted through a controlled database migration or seed script; public registration always creates `STUDENT` users. Add integration tests against MongoDB, FastAPI, a sample PDF, and a test LLM before production release.TE /documents/:id`, and `GET /health`.
-
-## Security and operations
-
-Passwords are bcrypt-hashed, JWTs expire, admin routes are role protected, uploads are type and size limited, Helmet/CORS/rate limiting are enabled, and production errors omit stack details. Put Cloudinary behind the document storage boundary when deploying, and use MongoDB Atlas plus a durable Chroma volume or managed vector store.
-
-The first admin must be promoted through a controlled database migration or seed script; public registration always creates `STUDENT` users. Add integration tests against MongoDB, FastAPI, a sample PDF, and a test LLM before production release.
+Open `http://localhost:8000` in your browser.

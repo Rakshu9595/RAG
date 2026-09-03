@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  
+  <!-- Primary SEO Meta Tags -->
+  <title>Rakshitha L U | Frontend Developer & UI/UX Designer</title>
+  <meta name="description" content="Official portfolio of Rakshitha L U — Frontend Developer, UI/UX Designer, AI & ML Enthusiast, Database Engineer, and 2× International Hackathon Winner based in Bengaluru, India.">
+  <meta name="keywords" content="Rakshitha L U, Frontend Developer, UI/UX Designer, AI ML Enthusiast, Software Engineer, Bengaluru, Web Developer, Accessibility, Hackathon Winner, React, JavaScript">
+  <meta name="author" content="Rakshitha L U">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://rakshitha-lu.github.io/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rakshitha-lu.github.io/">
+  <meta property="og:title" content="Rakshitha L U | Frontend Developer & UI/UX Designer">
+  <meta property="og:description" content="Portfolio of Rakshitha L U — Frontend Developer, UI/UX Designer, AI & ML Enthusiast, and 2× International Hackathon Winner. View web apps, healthcare copilots, and climate dashboards.">
+  <meta property="og:image" content="assets/images/portfolio-website.svg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://rakshitha-lu.github.io/">
+  <meta name="twitter:title" content="Rakshitha L U | Frontend Developer & UI/UX Designer">
+  <meta name="twitter:description" content="Portfolio of Rakshitha L U — Frontend Developer, UI/UX Designer, AI & ML Enthusiast, and 2× International Hackathon Winner.">
+  <meta name="twitter:image" content="assets/images/portfolio-website.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Preconnect to CDNs for speed & Fonts -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 & Bootstrap Icons CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+
+  <!-- Flash-of-Theme Prevention Script -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('rakshitha_portfolio_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- JSON-LD Structured Data (Schema.org Person) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rakshitha L U",
+    "jobTitle": "Frontend Developer & UI/UX Designer",
+    "description": "Frontend Developer, UI/UX Designer, AI & ML Enthusiast, Database Engineer, and 2× International Hackathon Winner.",
+    "url": "https://rakshitha-lu.github.io/",
+    "email": "mailto:rakshithalu05@gmail.com",
+    "sameAs": [
+      "https://github.com/Rakshitha-LU",
+      "https://linkedin.com/in/rakshitha-lu"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "addressCountry": "India"
+    },
+    "knowsAbout": [
+      "Frontend Development",
+      "UI/UX Design",
+      "JavaScript ES6+",
+      "HTML5",
+      "CSS3",
+      "Bootstrap",
+      "SQL",
+      "Machine Learning",
+      "Accessibility (WCAG)",
+      "Web Performance"
+    ],
+    "alumniOf": {
+      "@type": "EducationalOrganization",
+      "name": "AMC Engineering College"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- 1. Skip Navigation Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ARIA Live Region for Screen Reader Announcements -->
+  <div id="a11y-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- 2. Header / Navigation -->
+  <header class="navbar-custom">
+    <div class="container h-100 d-flex align-items-center justify-content-between">
+      <a href="#home" class="nav-brand" aria-label="Rakshitha L U Portfolio Home">
+        <i class="bi bi-code-slash text-primary" aria-hidden="true"></i> Rakshitha <span>L U</span>
+      </a>
+
+      <!-- Controls Right: Theme Toggle & Hamburger -->
+      <div class="d-flex align-items-center gap-3">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle-btn" class="btn-theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+          <i id="theme-toggle-icon" class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+          <span id="theme-toggle-text">Dark Mode</span>
+        </button>
+
+        <!-- Hamburger Toggler -->
+        <button id="navbar-toggler" class="navbar-toggler-custom" type="button" aria-expanded="false" aria-controls="navbar-collapse" aria-label="Open navigation menu">
+          <i class="bi bi-list fs-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Links Menu -->
+      <nav id="navbar-collapse" class="navbar-collapse-custom" aria-label="Main Navigation">
+        <ul class="nav-menu-list d-flex list-unstyled m-0 gap-1">
+          <li><a href="#home" class="nav-link-custom active" aria-current="page">Home</a></li>
+          <li><a href="#about" class="nav-link-custom">About</a></li>
+          <li><a href="#skills" class="nav-link-custom">Skills</a></li>
+          <li><a href="#experience" class="nav-link-custom">Experience</a></li>
+          <li><a href="#education" class="nav-link-custom">Education</a></li>
+          <li><a href="#projects" class="nav-link-custom">Projects</a></li>
+          <li><a href="#achievements" class="nav-link-custom">Achievements</a></li>
+          <li><a href="#contact" class="nav-link-custom">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- 3. Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-12 col-lg-7">
+            <div class="hero-badge">
+              <span class="pulse-dot" aria-hidden="true"></span> Available for Developer & UI/UX Roles
+            </div>
+            <h1 class="hero-title">Rakshitha L U</h1>
+            <p class="hero-headline" id="hero-typing-text">Frontend Developer • UI/UX Designer • AI & ML Enthusiast</p>
+            <p class="hero-summary">
+              Building accessible, high-performance web applications and intelligent user experiences. Specialized in modern HTML5, CSS3, JavaScript, Bootstrap, SQL database engineering, and Machine Learning integrations with a 2× International Hackathon winning track record.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn-primary-custom">
+                <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i> View My Projects
+              </a>
+              <a href="#contact" class="btn-secondary-custom">
+                <i class="bi bi-envelope-fill" aria-hidden="true"></i> Contact Me
+              </a>
+              <a href="https://github.com/Rakshitha-LU" class="btn-secondary-custom" target="_blank" rel="noopener noreferrer" aria-label="Visit Rakshitha L U's GitHub profile">
+                <i class="bi bi-github" aria-hidden="true"></i> GitHub
+              </a>
+              <a href="https://linkedin.com/in/rakshitha-lu" class="btn-secondary-custom" target="_blank" rel="noopener noreferrer" aria-label="Visit Rakshitha L U's LinkedIn profile">
+                <i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn
+              </a>
+            </div>
+          </div>
+          <div class="col-12 col-lg-5 text-center">
+            <div class="hero-image-wrapper">
+              <img src="assets/images/hero-avatar.svg" alt="Technical branding graphic representing Rakshitha L U" width="500" height="500">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. About Section -->
+    <section id="about" class="section-padding bg-tertiary-custom">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title">Engineering User-Centric & Intelligent Digital Experiences</h2>
+          <p class="section-subtitle">Bridging frontend craftsmanship, intuitive UI/UX design, and AI capabilities to solve real-world problems.</p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10">
+            <article class="about-card">
+              <p class="fs-5 fw-semibold text-primary mb-3">
+                Hello! I'm Rakshitha L U — a developer based in Bengaluru, Karnataka, India, passionate about creating inclusive, accessible, and high-performance digital products.
+              </p>
+              <p id="about-summary-text">
+                Driven Frontend Developer and UI/UX Designer with expertise in building responsive, highly accessible, and performance-optimized web applications. Specialized in modern HTML5, CSS3, JavaScript ES6+, Bootstrap, and database engineering (SQL), with a passionate focus on Machine Learning integration and rapid hackathon prototyping.
+              </p>
+
+              <div class="about-highlight-box">
+                <h3 class="h6 font-bold text-uppercase tracking-wider mb-2">Core Impact Domains</h3>
+                <p class="mb-0">
+                  As Co-Leader of <strong>Team Technovative</strong>, I spearhead human-centered UI/UX design strategy and accessible frontend architecture across healthcare copilots, smart traffic management systems, student learning analytics platforms, and NASA climate dashboards.
+                </p>
+              </div>
+
+              <h3 class="h6 font-bold text-uppercase tracking-wider mt-4 mb-2">Specialized Expertise</h3>
+              <div class="about-pill-list">
+                <span class="about-pill"><i class="bi bi-check2-circle text-primary me-1" aria-hidden="true"></i> Frontend Architecture</span>
+                <span class="about-pill"><i class="bi bi-check2-circle text-primary me-1" aria-hidden="true"></i> UI/UX Prototyping</span>
+                <span class="about-pill"><i class="bi bi-check2-circle text-primary me-1" aria-hidden="true"></i> WCAG Accessibility</span>
+                <span class="about-pill"><i class="bi bi-check2-circle text-primary me-1" aria-hidden="true"></i> SQL & Databases</span>
+                <span class="about-pill"><i class="bi bi-check2-circle text-primary me-1" aria-hidden="true"></i> Machine Learning</span>
+                <span class="about-pill"><i class="bi bi-check2-circle text-primary me-1" aria-hidden="true"></i> Smart City Systems</span>
+                <span class="about-pill"><i class="bi bi-check2-circle text-primary me-1" aria-hidden="true"></i> Healthcare AI Platforms</span>
+                <span class="about-pill"><i class="bi bi-check2-circle text-primary me-1" aria-hidden="true"></i> Rapid Hackathon Delivery</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Skills Section -->
+    <section id="skills" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Technical Competencies</span>
+          <h2 class="section-title">Skills & Technologies</h2>
+          <p class="section-subtitle">Verified proficiency in web engineering, database architecture, design systems, and AI tools.</p>
+        </div>
+
+        <div class="row" id="skills-container">
+          <!-- Dynamic Skills Cards Injected Here via js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Experience Section -->
+    <section id="experience" class="section-padding bg-tertiary-custom">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Career History</span>
+          <h2 class="section-title">Professional Experience</h2>
+          <p class="section-subtitle">Leadership, frontend engineering, and community building initiatives.</p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-9">
+            <div class="timeline-container" id="experience-timeline">
+              <!-- Dynamic Experience Injected Here via js/main.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Education Section -->
+    <section id="education" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Academic Background</span>
+          <h2 class="section-title">Education & Credentials</h2>
+          <p class="section-subtitle">Foundational computer science degree and specialized academy credentials.</p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-9">
+            <div class="timeline-container" id="education-timeline">
+              <!-- Dynamic Education Injected Here via js/main.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Projects & 12. Project Filter Section -->
+    <section id="projects" class="section-padding bg-tertiary-custom">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Portfolio Showcase</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">Explore functional web applications built for real-world impact and hackathon excellence.</p>
+        </div>
+
+        <!-- Project Filter Buttons -->
+        <div id="project-filter-bar" class="project-filter-bar" role="group" aria-label="Project Category Filter Controls">
+          <!-- Dynamic Filter Buttons Injected Here via js/projects.js -->
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="row" id="project-grid">
+          <!-- Dynamic Project Cards Injected Here via js/projects.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Hackathons & Awards Section -->
+    <section id="achievements" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Recognition</span>
+          <h2 class="section-title">Hackathons & Awards</h2>
+          <p class="section-subtitle">International awards, hackathon victories, and technical leadership milestones.</p>
+        </div>
+
+        <div class="row" id="achievements-container">
+          <!-- Dynamic Achievement Cards Injected Here via js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Certifications & 11. Languages Section -->
+    <section id="credentials" class="section-padding bg-tertiary-custom">
+      <div class="container">
+        <div class="row gy-4">
+          <!-- Certifications -->
+          <div class="col-12 col-md-6">
+            <div class="info-card">
+              <h3 class="h4 font-bold mb-3"><i class="bi bi-award-fill text-primary me-2" aria-hidden="true"></i> Certifications & Activities</h3>
+              <ul class="info-card-list" id="certifications-list">
+                <!-- Injected via js/main.js -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="col-12 col-md-6">
+            <div class="info-card">
+              <h3 class="h4 font-bold mb-3"><i class="bi bi-globe-americas text-primary me-2" aria-hidden="true"></i> Languages</h3>
+              <ul class="info-card-list" id="languages-list">
+                <!-- Injected via js/main.js -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Contact Section -->
+    <section id="contact" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Contact Rakshitha</h2>
+          <p class="section-subtitle">Have a project in mind or interested in collaborating? Send a message below.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Information Card -->
+          <div class="contact-info-card">
+            <h3 class="h4 font-bold mb-3"><i class="bi bi-chat-dots-fill text-primary me-2" aria-hidden="true"></i> Let's Connect</h3>
+            <p class="contact-info-desc">
+              I'm always open to discussing new software development opportunities, UI/UX design collaborations, healthcare AI projects, or campus initiatives. Feel free to reach out directly.
+            </p>
+            
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <div class="contact-icon-box" aria-hidden="true"><i class="bi bi-envelope-fill"></i></div>
+                <div>
+                  <div class="contact-info-label">Direct Email</div>
+                  <a href="mailto:rakshithalu05@gmail.com" class="contact-info-value">rakshithalu05@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-icon-box" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></div>
+                <div>
+                  <div class="contact-info-label">Location</div>
+                  <div class="contact-info-value">Bengaluru, Karnataka, India</div>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-icon-box" aria-hidden="true"><i class="bi bi-clock-fill"></i></div>
+                <div>
+                  <div class="contact-info-label">Response Time</div>
+                  <div class="contact-info-value">Within 24 Hours</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-status-badge mt-4">
+              <span class="pulse-dot" aria-hidden="true"></span> Available for Frontend, UI/UX & AI/ML Projects
+            </div>
+          </div>
+
+          <!-- Contact Form Container -->
+          <div class="contact-card">
+            <!-- Live Alert Box for Status Notifications -->
+            <div id="contact-status-alert" class="form-status-alert" tabindex="-1" role="alert" aria-live="assertive"></div>
+
+            <form id="contact-form" novalidate>
+              <div class="row">
+                <div class="col-12 col-md-6">
+                  <div class="form-group">
+                    <label for="name" class="form-label">Full Name <span class="required-star">*</span></label>
+                    <input id="name" name="name" type="text" autocomplete="name" class="form-control-custom" required aria-required="true" aria-describedby="name-error" placeholder="Jane Doe">
+                    <span id="name-error" class="field-error-msg" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <div class="form-group">
+                    <label for="email" class="form-label">Email Address <span class="required-star">*</span></label>
+                    <input id="email" name="email" type="email" autocomplete="email" class="form-control-custom" required aria-required="true" aria-describedby="email-error" placeholder="name@example.com">
+                    <span id="email-error" class="field-error-msg" role="alert"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject <span class="required-star">*</span></label>
+                <input id="subject" name="subject" type="text" autocomplete="off" class="form-control-custom" required aria-required="true" aria-describedby="subject-error" placeholder="Project Inquiry / Opportunity">
+                <span id="subject-error" class="field-error-msg" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Message <span class="required-star">*</span></label>
+                <textarea id="message" name="message" rows="5" class="form-control-custom" required aria-required="true" aria-describedby="message-error" placeholder="Hello Rakshitha, I'd like to discuss..."></textarea>
+                <span id="message-error" class="field-error-msg" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn-primary-custom w-100 justify-content-center py-3">
+                <i class="bi bi-send-fill" aria-hidden="true"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 13. Footer Section -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-12 col-md-6 text-center text-md-start">
+          <div class="footer-brand mb-2">Rakshitha L U</div>
+          <p class="small text-muted mb-0">
+            Frontend Developer • UI/UX Designer • Bengaluru, Karnataka, India<br>
+            Designed & Built with HTML5, CSS3, Vanilla JS, Bootstrap & WCAG AAA Accessibility Standards.
+          </p>
+        </div>
+
+        <div class="col-12 col-md-6 d-flex flex-column align-items-center align-items-md-end gap-3">
+          <div class="footer-social-links">
+            <a href="https://github.com/Rakshitha-LU" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+              <i class="bi bi-github" aria-hidden="true"></i>
+            </a>
+            <a href="https://linkedin.com/in/rakshitha-lu" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+              <i class="bi bi-linkedin" aria-hidden="true"></i>
+            </a>
+            <a href="mailto:rakshithalu05@gmail.com" class="social-icon-btn" aria-label="Send Email">
+              <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+            </a>
+          </div>
+          
+          <button id="back-to-top-btn" class="btn-back-to-top" type="button" aria-label="Scroll back to top of page">
+            <i class="bi bi-arrow-up-short fs-5" aria-hidden="true"></i> Back to Top
+          </button>
+        </div>
+      </div>
+
+      <hr class="my-4 border-secondary opacity-25">
+
+      <div class="text-center small text-muted">
+        © 2026 Rakshitha L U. All rights reserved. Lighthouse 100 Accessible Portfolio.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Portfolio Data Repository -->
+  <script src="data/portfolio.js"></script>
+
+  <!-- Application Modules -->
+  <script src="js/theme.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

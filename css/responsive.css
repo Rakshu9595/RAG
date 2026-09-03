@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Rakshitha L U - Portfolio Mobile-First Responsive Architecture
+   Target Breakpoints: 320px, 375px, 425px, 576px, 768px, 992px, 1024px, 1200px, 1440px, 1920px
+   ========================================================================== */
+
+/* --- 1. MOBILE NAVIGATION DRAWER & TOOGLE (Down to 991px) --- */
+@media (max-width: 991.98px) {
+  .navbar-toggler-custom {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navbar-collapse-custom {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-150%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999;
+    display: block !important;
+  }
+
+  .navbar-collapse-custom.show {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .nav-menu-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .nav-link-custom {
+    padding: 0.75rem 1rem !important;
+    width: 100%;
+  }
+
+  .hero-section {
+    padding-top: calc(var(--nav-height) + 2rem);
+  }
+}
+
+@media (min-width: 992px) {
+  .navbar-toggler-custom {
+    display: none !important;
+  }
+
+  .navbar-collapse-custom {
+    display: block !important;
+    position: static;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    border: none;
+  }
+}
+
+/* --- 2. EXTRA SMALL DEVICES (320px - 425px) --- */
+@media (max-width: 425px) {
+  .section-padding {
+    padding: 3.75rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .btn-primary-custom,
+  .btn-secondary-custom {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .about-card {
+    padding: 1.5rem;
+  }
+
+  .contact-card,
+  .contact-info-card {
+    padding: 1.5rem;
+  }
+
+  .timeline-container {
+    padding-left: 1.5rem;
+  }
+
+  .timeline-dot {
+    left: -1.5rem;
+    width: 15px;
+    height: 15px;
+  }
+
+  .project-filter-bar {
+    gap: 0.45rem;
+  }
+
+  .btn-filter {
+    font-size: 0.825rem;
+    padding: 0.45rem 0.95rem;
+  }
+}
+
+/* --- 3. ULTRA SMALL MOBILE (320px) --- */
+@media (max-width: 320px) {
+  .nav-brand {
+    font-size: 1.15rem;
+  }
+
+  .btn-theme-toggle span {
+    display: none; /* Icon-only on tiny 320px screen */
+  }
+
+  .hero-badge {
+    font-size: 0.775rem;
+    padding: 0.35rem 0.85rem;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+  }
+
+  .about-pill {
+    font-size: 0.775rem;
+    padding: 0.3rem 0.65rem;
+  }
+}
+
+/* --- 4. SMALL TABLETS & MOBILE LANDSCAPE (576px - 767px) --- */
+@media (min-width: 576px) and (max-width: 767px) {
+  #skills-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- 5. MEDIUM TABLETS (768px - 991px) --- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  #skills-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #achievements-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- 6. DESKTOPS & LAPTOPS (992px - 1199px) --- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #skills-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- 7. LARGE DESKTOPS & MONITORS (1200px - 1439px) --- */
+@media (min-width: 1200px) {
+  #skills-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #achievements-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --- 8. ULTRA WIDE MONITORS (1440px - 1920px+) --- */
+@media (min-width: 1440px) {
+  .container, .container-lg, .container-xl {
+    max-width: 1340px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .container, .container-lg, .container-xl {
+    max-width: 1560px;
+  }
+
+  .hero-title {
+    font-size: 4.5rem;
+  }
+
+  .section-title {
+    font-size: 3rem;
+  }
+
+  .hero-summary {
+    font-size: 1.25rem;
+    max-width: 720px;
+  }
+}
